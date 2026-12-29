@@ -1,3 +1,4 @@
+
 import turtle as t
 
 
@@ -17,147 +18,138 @@ def draw_circle(x, y, radius, fill_color, outline_color="#1f1f1f", pensize=2):
     t.end_fill()
 
 
+def draw_oval(cx, cy, rx, ry, fill_color, outline_color="#1f1f1f", pensize=2.5, steps=60):
+    import math
+
+    t.pencolor(outline_color)
+    t.pensize(pensize)
+    t.fillcolor(fill_color)
+    my_goto(cx + rx, cy)
+    t.begin_fill()
+    for i in range(1, steps + 1):
+        angle = (2 * math.pi * i) / steps
+        x = cx + rx * math.cos(angle)
+        y = cy + ry * math.sin(angle)
+        t.goto(x, y)
+    t.end_fill()
+
+
 def draw_pants():
     # Calções amarelos
-    my_goto(-80, -30)
+    my_goto(-72, -35)
     t.pencolor("#1f1f1f")
     t.pensize(2.5)
     t.fillcolor("#f7d633")
     t.begin_fill()
-    t.goto(80, -30)
-    t.goto(95, -105)
-    t.goto(15, -105)
-    t.goto(0, -78)
-    t.goto(-15, -105)
-    t.goto(-95, -105)
-    t.goto(-80, -30)
-    t.end_fill()
-
-
-def draw_shirt():
-    # Camisola vermelha
-    my_goto(-70, 20)
-    t.pencolor("#1f1f1f")
-    t.pensize(2.5)
-    t.fillcolor("#d92b2b")
-    t.begin_fill()
-    t.goto(70, 20)
-    t.goto(85, -35)
-    t.goto(-85, -35)
-    t.goto(-70, 20)
-    t.end_fill()
-
-    # Braço direito levantado
-    my_goto(65, 10)
-    t.fillcolor("#d92b2b")
-    t.begin_fill()
-    t.goto(135, 95)
-    t.goto(112, 112)
-    t.goto(52, -5)
-    t.goto(65, 10)
-    t.end_fill()
-
-    # Mão direita (tom de pele)
-    draw_circle(128, 112, 18, "#f4b896")
-
-    # Braço esquerdo na cintura
-    my_goto(-65, 10)
-    t.fillcolor("#d92b2b")
-    t.begin_fill()
-    t.goto(-118, -12)
-    t.goto(-102, -32)
-    t.goto(-55, -18)
-    t.goto(-65, 10)
+    t.goto(72, -35)
+    t.goto(86, -108)
+    t.goto(14, -108)
+    t.goto(0, -82)
+    t.goto(-14, -108)
+    t.goto(-86, -108)
+    t.goto(-72, -35)
     t.end_fill()
 
 
 def draw_legs_and_shoes():
-    # Pernas (pele + meia branca + sapato amarelo)
-    for offset in (-45, 45):
+    for offset in (-42, 42):
         # Perna
-        my_goto(offset - 16, -105)
+        my_goto(offset - 14, -108)
+        t.pencolor("#1f1f1f")
+        t.pensize(2.5)
         t.fillcolor("#f4b896")
         t.begin_fill()
-        t.goto(offset + 16, -105)
-        t.goto(offset + 16, -155)
-        t.goto(offset - 16, -155)
-        t.goto(offset - 16, -105)
+        t.goto(offset + 14, -108)
+        t.goto(offset + 14, -148)
+        t.goto(offset - 14, -148)
+        t.goto(offset - 14, -108)
         t.end_fill()
 
         # Meia branca
-        my_goto(offset - 17, -135)
+        my_goto(offset - 15, -146)
         t.fillcolor("#ffffff")
         t.begin_fill()
-        t.goto(offset + 17, -135)
-        t.goto(offset + 17, -162)
-        t.goto(offset - 17, -162)
-        t.goto(offset - 17, -135)
+        t.goto(offset + 15, -146)
+        t.goto(offset + 15, -168)
+        t.goto(offset - 15, -168)
+        t.goto(offset - 15, -146)
         t.end_fill()
 
         # Sapato amarelo
-        my_goto(offset - 22, -162)
+        my_goto(offset - 20, -168)
         t.fillcolor("#f2c929")
         t.begin_fill()
-        t.goto(offset + 28, -162)
-        t.goto(offset + 34, -180)
-        t.goto(offset - 28, -180)
-        t.goto(offset - 22, -162)
+        t.goto(offset + 28, -168)
+        t.goto(offset + 34, -186)
+        t.goto(offset - 24, -186)
+        t.goto(offset - 20, -168)
         t.end_fill()
 
 
-def draw_head():
-    # Cabeça / rosto inclinado (base simples)
+def draw_shirt_and_arms():
+    # Braço esquerdo na cintura (atrás do tronco)
+    my_goto(-62, 6)
     t.pencolor("#1f1f1f")
     t.pensize(2.5)
-    t.fillcolor("#f4b896")
-    my_goto(-95, 45)
+    t.fillcolor("#d92b2b")
     t.begin_fill()
-    t.setheading(75)
-    t.circle(-110, 190)
-    t.goto(105, 35)
-    t.goto(-95, 45)
+    t.goto(-114, -14)
+    t.goto(-102, -34)
+    t.goto(-58, -22)
+    t.goto(-62, 6)
     t.end_fill()
-    t.setheading(0)
+    draw_circle(-108, -26, 13, "#f4b896")
+
+    # Braço direito levantado (fora da cabeça)
+    my_goto(64, 4)
+    t.fillcolor("#d92b2b")
+    t.begin_fill()
+    t.goto(126, 52)
+    t.goto(112, 70)
+    t.goto(56, -18)
+    t.goto(64, 4)
+    t.end_fill()
+    draw_circle(122, 64, 14, "#f4b896")
+
+    # Camisola vermelha
+    my_goto(-66, 18)
+    t.fillcolor("#d92b2b")
+    t.begin_fill()
+    t.goto(66, 18)
+    t.goto(76, -38)
+    t.goto(-76, -38)
+    t.goto(-66, 18)
+    t.end_fill()
+
+
+def draw_head():
+    # Cabeça oval limpa
+    draw_oval(8, 86, 96, 72, "#f4b896", pensize=2.5)
 
     # Cabelo preto no topo
-    my_goto(-88, 92)
-    t.fillcolor("#141414")
-    t.begin_fill()
-    t.setheading(65)
-    t.circle(-98, 125)
-    t.goto(65, 118)
-    t.goto(-88, 92)
-    t.end_fill()
-    t.setheading(0)
+    draw_oval(8, 128, 92, 34, "#141414", pensize=2.5)
+    draw_oval(10, 96, 92, 30, "#f4b896", outline_color="#f4b896", pensize=1)
+
+    # Contorno lateral do rosto por cima para fechar bem
+    draw_oval(8, 86, 96, 72, "", outline_color="#1f1f1f", pensize=2.5)
 
     # Olhos
-    draw_circle(-22, 85, 22, "#141414")
-    draw_circle(-17, 90, 6, "#ffffff")
+    draw_circle(-26, 92, 16, "#141414")
+    draw_circle(-22, 96, 5, "#ffffff")
 
-    draw_circle(55, 80, 22, "#141414")
-    draw_circle(60, 85, 6, "#ffffff")
+    draw_circle(48, 90, 16, "#141414")
+    draw_circle(52, 94, 5, "#ffffff")
 
-    # Sobrancelhas grossas
-    t.pensize(10)
+    # Sobrancelhas grossas características
+    t.pensize(9)
     t.pencolor("#141414")
     my_goto(-48, 118)
-    t.goto(-8, 130)
-    t.goto(8, 116)
+    t.goto(-16, 124)
+    my_goto(28, 122)
+    t.goto(62, 116)
 
-    my_goto(32, 115)
-    t.goto(72, 126)
-    t.goto(88, 112)
-
-    # Boca aberta
-    my_goto(32, 48)
-    t.pensize(2.5)
-    t.pencolor("#1f1f1f")
-    t.fillcolor("#7c3f4c")
-    t.begin_fill()
-    t.setheading(-70)
-    t.circle(20, 360)
-    t.end_fill()
-    t.setheading(0)
+    # Boca
+    draw_oval(16, 54, 18, 11, "#7c3f4c", pensize=2)
 
 
 def main():
@@ -166,9 +158,9 @@ def main():
     screen.title("Shin-chan - Turtle")
     t.tracer(False)
 
-    draw_pants()
     draw_legs_and_shoes()
-    draw_shirt()
+    draw_pants()
+    draw_shirt_and_arms()
     draw_head()
 
     t.tracer(True)

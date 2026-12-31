@@ -1,0 +1,140 @@
+"""
+Function:
+    Simple clock in Python
+Author:
+    Charles
+"""
+
+import turtle
+import datetime
+
+
+def move(distance):
+    """Move with the pen up"""
+    turtle.penup()
+    turtle.forward(distance)
+    turtle.pendown()
+
+
+def create_hand(name, length):
+    """Create a clock hand turtle"""
+    turtle.reset()
+    move(-length * 0.01)
+    turtle.begin_poly()
+    turtle.forward(length * 1.01)
+    turtle.end_poly()
+    hand = turtle.get_poly()
+    turtle.register_shape(name, hand)
+
+
+def create_clock(radius):
+    """Create the clock face markings"""
+    turtle.reset()
+    turtle.pensize(7)
+    for i in range(60):
+        move(radius)
+        if i % 5 == 0:
+            turtle.forward(20)
+            move(-radius - 20)
+        else:
+            turtle.dot(5)
+            move(-radius)
+        turtle.right(6)
+
+
+def get_weekday(today):
+    """Get the current day of the week"""
+    weekdays = [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+    ]
+    return weekdays[today.weekday()]
+
+
+def get_date(today):
+    """Get the current date"""
+    return f"{today.month:02d}/{today.day:02d}/{today.year}"
+
+
+def start_tick(second_hand, minute_hand, hour_hand, printer):
+    """Dynamically update the hands and text"""
+    today = datetime.datetime.today()
+    second = today.second + today.microsecond * 1e-6
+    minute = today.minute + second / 60.0
+    hour = (today.hour + minute / 60.0) % 12
+
+    second_hand.setheading(6 * second)
+    minute_hand.setheading(6 * minute)
+    hour_hand.setheading(12 * hour)
+
+    # Clear the previous text before redrawing so labels don't overlap
+    turtle.tracer(False)
+    printer.clear()
+    printer.home()
+
+    font = ("Courier", 14, "bold")
+    printer.forward(65)
+    printer.write(get_weekday(today), align="center", font=font)
+    printer.forward(120)
+    printer.write("12", align="center", font=font)
+    printer.back(250)
+    printer.write(get_date(today), align="center", font=font)
+    printer.back(145)
+    printer.write("6", align="center", font=font)
+
+    printer.home()
+    printer.right(92.5)
+    printer.forward(200)
+    printer.write("3", align="center", font=font)
+    printer.left(2.5)
+    printer.back(400)
+    printer.write("9", align="center", font=font)
+    printer.home()
+
+    turtle.tracer(True)
+    turtle.ontimer(
+        lambda: start_tick(second_hand, minute_hand, hour_hand, printer), 100
+    )
+
+
+def start():
+    """Start the clock"""
+    turtle.tracer(False)
+    turtle.mode("logo")
+
+    # Draw the clock face first so turtle.reset() inside create_clock()
+    # does not wipe out the hands or the printer
+    create_clock(160)
+
+    create_hand("second_hand", 150)
+    create_hand("minute_hand", 125)
+    create_hand("hour_hand", 85)
+
+    second_hand = turtle.Turtle()
+    second_hand.shape("second_hand")
+    minute_hand = turtle.Turtle()
+    minute_hand.shape("minute_hand")
+    hour_hand = turtle.Turtle()
+    hour_hand.shape("hour_hand")
+
+    for hand in (second_hand, minute_hand, hour_hand):
+        hand.shapesize(1, 1, 3)
+        hand.speed(0)
+
+    printer = turtle.Turtle()
+    printer.hideturtle()
+    printer.penup()
+    printer.speed(0)
+
+    turtle.tracer(True)
+    start_tick(second_hand, minute_hand, hour_hand, printer)
+    turtle.mainloop()
+
+
+if __name__ == "__main__":
+    start()

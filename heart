@@ -1,0 +1,57 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+
+fig, ax = plt.subplots()
+(ln,) = ax.plot([], [], "-", color="r", lw=1)
+time_template = "LOVE = %.1fs"
+time_text = ax.text(0.05, 0.9, "", transform=ax.transAxes)
+
+
+def init():
+    ax.set_xlim(-3, 3)
+    ax.set_ylim(-2, 3)
+    return ln, time_text
+
+
+def compute_y(xi, ii):
+    # Use np.lib.scimath.sqrt (or np.sqrt on complex) so |xi| > sqrt(3.3) doesn't warn
+    root_term = np.lib.scimath.sqrt(3.3 - xi**2)
+    yi = (xi ** (2 / 3)) + (0.9 * root_term) * np.cos(ii * np.pi * xi)
+    if np.iscomplexobj(yi) and np.imag(yi) != 0:
+        yi = np.round(np.abs(yi), decimals=4)
+    else:
+        yi = np.real(yi)
+    return float(np.round(yi, decimals=3))
+
+
+def update(ii):
+    xdata, ydata = [], []
+
+    for i in range(183):
+        xi = (182 - i) / 100
+        xdata.append(0.01 * i - 1.82)
+        ydata.append(compute_y(xi, ii))
+
+    for i in range(182):
+        xi = i / 100
+        xdata.append(xi)
+        ydata.append(compute_y(xi, ii))
+
+    ln.set_data(xdata, ydata)
+    time_text.set_text(time_template % ii)
+    return ln, time_text
+
+
+ani = FuncAnimation(
+    fig,
+    update,
+    frames=np.linspace(0, 13.14, 100),
+    init_func=init,
+    interval=100,
+    blit=True,
+)
+
+# Pillow is generally easier than ImageMagick; requires matplotlib >= 3.x with pillow installed
+ani.save("love.gif", writer="pillow", fps=30)
+plt.show()
